@@ -1,0 +1,76 @@
+# Temporal–Geometric Deepfake Video Detection
+This project presents an **interpretable deepfake video detection framework**
+based on **temporal facial dynamics, low-rank structure, and geometric consistency**.
+
+Unlike CNN-based detectors, this approach relies on **mathematically grounded
+features** derived from facial landmark motion and optical flow.
+
+---
+
+## Core Idea
+
+Human facial motion lies on a **low-dimensional smooth temporal manifold**.
+Deepfake videos often violate this structure, introducing:
+
+- Rank inflation
+- Temporal discontinuities
+- Geometric inconsistency
+- Non-physical motion artifacts
+
+---
+
+## Methodology
+
+### 1. Facial Landmark Trajectories
+Extract 468 facial landmarks per frame using MediaPipe.
+
+Each video is represented as:
+\[
+X \in \mathbb{R}^{2n \times T}
+\]
+
+---
+
+### 2. Linear Algebra Features
+- Singular Value Decomposition
+- Nuclear norm
+- Effective rank
+- Singular value entropy
+
+---
+
+### 3. Temporal Smoothness
+- Finite differences
+- Jerk estimation
+- Frequency-domain energy analysis
+
+---
+
+### 4. Geometric Consistency
+- Invariant facial ratios
+- Temporal variance analysis
+
+---
+
+### 5. Optical Flow Irregularity
+- Farnebäck optical flow
+- Divergence statistics
+
+---
+
+### 6. Classification
+Explainable ML models:
+- Random Forest
+- SVM
+- Logistic Regression
+
+---
+
+## Dataset Structure
+
+```text
+data/
+├── real/
+│   └── *.mp4
+└── fake/
+    └── *.mp4
