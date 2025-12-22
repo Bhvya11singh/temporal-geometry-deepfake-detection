@@ -1,0 +1,14 @@
+# Virtual environments
+deepfake_env/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Data (videos can be large)
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
